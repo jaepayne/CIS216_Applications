@@ -478,6 +478,4 @@ For issues or questions related to:
    pip install -r requirements.txt
    ```
 
----
-
-**Built with ❤️ using Django, Bootstrap 5, and Docker**
+   
