@@ -1,0 +1,131 @@
+{% extends 'base.html' %}
+
+{% block title %}BMI Calculator - CIS 216 Assignments{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card border-0 shadow">
+            <div class="card-header bg-primary text-white text-center">
+                <h2 class="mb-0">
+                    <i class="bi bi-calculator me-2"></i>
+                    BMI Calculator
+                </h2>
+            </div>
+            <div class="card-body p-4">
+                <div class="row">
+                    <div class="col-md-8">
+                        <h5 class="card-title mb-3">
+                            <i class="bi bi-info-circle me-2 text-info"></i>
+                            Calculate Your Body Mass Index
+                        </h5>
+                        <p class="text-muted mb-4">
+                            Enter your weight in pounds and height in feet and inches to calculate your BMI.
+                            The calculator will convert measurements to metric units and provide your BMI category.
+                        </p>
+                        
+                        <form method="post" class="needs-validation" novalidate>
+                            {% csrf_token %}
+                            
+                            <div class="row g-3">
+                                <div class="col-12">
+                                    <label for="{{ form.weight_pounds.id_for_label }}" class="form-label">{{ form.weight_pounds.label }}</label>
+                                    {{ form.weight_pounds }}
+                                    {% if form.weight_pounds.help_text %}
+                                        <div class="form-text">{{ form.weight_pounds.help_text }}</div>
+                                    {% endif %}
+                                    {% if form.weight_pounds.errors %}
+                                        <div class="invalid-feedback d-block">
+                                            {% for error in form.weight_pounds.errors %}
+                                                {{ error }}
+                                            {% endfor %}
+                                        </div>
+                                    {% endif %}
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="{{ form.height_feet.id_for_label }}" class="form-label">{{ form.height_feet.label }}</label>
+                                    {{ form.height_feet }}
+                                    {% if form.height_feet.help_text %}
+                                        <div class="form-text">{{ form.height_feet.help_text }}</div>
+                                    {% endif %}
+                                    {% if form.height_feet.errors %}
+                                        <div class="invalid-feedback d-block">
+                                            {% for error in form.height_feet.errors %}
+                                                {{ error }}
+                                            {% endfor %}
+                                        </div>
+                                    {% endif %}
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="{{ form.height_inches.id_for_label }}" class="form-label">{{ form.height_inches.label }}</label>
+                                    {{ form.height_inches }}
+                                    {% if form.height_inches.help_text %}
+                                        <div class="form-text">{{ form.height_inches.help_text }}</div>
+                                    {% endif %}
+                                    {% if form.height_inches.errors %}
+                                        <div class="invalid-feedback d-block">
+                                            {% for error in form.height_inches.errors %}
+                                                {{ error }}
+                                            {% endfor %}
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            
+                            <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+                                <a href="{% url 'home' %}" class="btn btn-outline-secondary me-md-2">
+                                    <i class="bi bi-arrow-left me-2"></i>Back to Home
+                                </a>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="bi bi-calculator me-2"></i>Calculate BMI
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <div class="col-md-4">
+                        <div class="card bg-light border-0">
+                            <div class="card-body">
+                                <h6 class="card-title text-primary">
+                                    <i class="bi bi-list-check me-2"></i>
+                                    BMI Categories
+                                </h6>
+                                <div class="small">
+                                    <div class="d-flex align-items-center mb-2">
+                                        <span class="badge bg-warning me-2">Underweight</span>
+                                        <span class="text-muted">BMI < 18.5</span>
+                                    </div>
+                                    <div class="d-flex align-items-center mb-2">
+                                        <span class="badge bg-success me-2">Normal</span>
+                                        <span class="text-muted">18.5 - 24.9</span>
+                                    </div>
+                                    <div class="d-flex align-items-center mb-2">
+                                        <span class="badge bg-warning me-2">Overweight</span>
+                                        <span class="text-muted">25.0 - 29.9</span>
+                                    </div>
+                                    <div class="d-flex align-items-center">
+                                        <span class="badge bg-danger me-2">Obesity</span>
+                                        <span class="text-muted">≥ 30.0</span>
+                                    </div>
+                                </div>
+                                
+                                <hr class="my-3">
+                                
+                                <div class="small text-muted">
+                                    <p class="mb-1">
+                                        <strong>Sources:</strong>
+                                    </p>
+                                    <ul class="list-unstyled small">
+                                        <li>• WHO BMI Standards</li>
+                                        <li>• Standard Metric Conversions</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

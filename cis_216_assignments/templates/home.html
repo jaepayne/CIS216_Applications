@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - CIS 216 Assignments{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="text-center mb-5">
+            <h1 class="display-4 fw-bold text-primary mb-3">
+                <i class="bi bi-code-slash me-3"></i>
+                Welcome to CIS 216
+            </h1>
+            <p class="lead text-muted">
+                A comprehensive collection of programming assignments built with Django and Bootstrap 5
+            </p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <div class="mb-3">
+                            <i class="bi bi-calculator display-4 text-primary"></i>
+                        </div>
+                        <h5 class="card-title">BMI Calculator</h5>
+                        <p class="card-text text-muted">
+                            Calculate your Body Mass Index using weight in pounds and height in feet/inches.
+                        </p>
+                        <a href="{% url 'bmi_calculator:calculate_bmi' %}" class="btn btn-primary">
+                            <i class="bi bi-arrow-right me-2"></i>Try It Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <div class="mb-3">
+                            <i class="bi bi-plus-circle display-4 text-secondary"></i>
+                        </div>
+                        <h5 class="card-title">More Coming Soon</h5>
+                        <p class="card-text text-muted">
+                            Additional assignments will be added here as the course progresses.
+                        </p>
+                        <button class="btn btn-secondary" disabled>
+                            <i class="bi bi-clock me-2"></i>Stay Tuned
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-5">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <i class="bi bi-info-circle me-2 text-info"></i>
+                        About This Project
+                    </h5>
+                    <p class="card-text">
+                        This Django application serves as a portfolio of programming assignments from CIS 216. 
+                        Each assignment is implemented as a separate Django app, making the codebase modular 
+                        and easy to maintain. The project uses modern web technologies including:
+                    </p>
+                    <ul class="list-unstyled">
+                        <li><i class="bi bi-check-circle-fill text-success me-2"></i>Django 5.x web framework</li>
+                        <li><i class="bi bi-check-circle-fill text-success me-2"></i>Bootstrap 5 for responsive design</li>
+                        <li><i class="bi bi-check-circle-fill text-success me-2"></i>Crispy Forms for enhanced form styling</li>
+                        <li><i class="bi bi-check-circle-fill text-success me-2"></i>Modular app architecture</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

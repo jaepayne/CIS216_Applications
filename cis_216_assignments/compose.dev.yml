@@ -1,0 +1,32 @@
+version: '3.9'
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.dev
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+    environment:
+      - DJANGO_SETTINGS_MODULE=cis_216_assignments.settings
+      - DEBUG=True
+      - ALLOWED_HOSTS=localhost,127.0.0.1
+    command: python manage.py runserver 0.0.0.0:8000
+    depends_on:
+      - db
+  
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: cis_216_assignments
+      POSTGRES_USER: cis_216_assignments
+      POSTGRES_PASSWORD: cis_216_assignments
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:

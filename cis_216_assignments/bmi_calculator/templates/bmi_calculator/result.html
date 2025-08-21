@@ -1,0 +1,171 @@
+{% extends 'base.html' %}
+
+{% block title %}BMI Results - CIS 216 Assignments{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <!-- Results Card -->
+        <div class="card border-0 shadow mb-4">
+            <div class="card-header bg-success text-white text-center">
+                <h2 class="mb-0">
+                    <i class="bi bi-check-circle me-2"></i>
+                    Your BMI Results
+                </h2>
+            </div>
+            <div class="card-body p-4">
+                <div class="row text-center mb-4">
+                    <div class="col-md-6">
+                        <div class="display-4 fw-bold text-primary mb-2">{{ bmi_value }}</div>
+                        <p class="text-muted mb-0">Your BMI</p>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="h3 mb-2">
+                            <span class="badge bg-{{ bmi_category.color }} fs-5 px-3 py-2">
+                                <i class="bi bi-{{ bmi_category.icon }} me-2"></i>
+                                {{ bmi_category.name }}
+                            </span>
+                        </div>
+                        <p class="text-muted mb-0">{{ bmi_category.description }}</p>
+                    </div>
+                </div>
+                
+                <hr class="my-4">
+                
+                <!-- Conversion Details -->
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5 class="text-primary mb-3">
+                            <i class="bi bi-arrow-left-right me-2"></i>
+                            Imperial to Metric Conversion
+                        </h5>
+                        <div class="row g-3">
+                            <div class="col-6">
+                                <div class="card bg-light border-0">
+                                    <div class="card-body text-center">
+                                        <div class="h5 text-primary mb-1">{{ weight_pounds }}</div>
+                                        <small class="text-muted">pounds</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="card bg-light border-0">
+                                    <div class="card-body text-center">
+                                        <div class="h5 text-primary mb-1">{{ weight_kilograms }}</div>
+                                        <small class="text-muted">kilograms</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <h5 class="text-primary mb-3">
+                            <i class="bi bi-rulers me-2"></i>
+                            Height Conversion
+                        </h5>
+                        <div class="row g-3">
+                            <div class="col-4">
+                                <div class="card bg-light border-0">
+                                    <div class="card-body text-center">
+                                        <div class="h5 text-primary mb-1">{{ height_feet }}'</div>
+                                        <small class="text-muted">feet</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="card bg-light border-0">
+                                    <div class="card-body text-center">
+                                        <div class="h5 text-primary mb-1">{{ height_inches }}"</div>
+                                        <small class="text-muted">inches</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="card bg-light border-0">
+                                    <div class="card-body text-center">
+                                        <div class="h5 text-primary mb-1">{{ height_meters }}</div>
+                                        <small class="text-muted">meters</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- BMI Information Card -->
+        <div class="card border-0 shadow mb-4">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0">
+                    <i class="bi bi-info-circle me-2"></i>
+                    About BMI and This Calculator
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6 class="text-primary">What is BMI?</h6>
+                        <p class="text-muted small">
+                            Body Mass Index (BMI) is a measure that uses your height and weight to work out 
+                            if your weight is healthy. The BMI calculation divides an adult's weight in kilograms 
+                            by their height in metres squared.
+                        </p>
+                        
+                        <h6 class="text-primary">BMI Formula</h6>
+                        <p class="text-muted small">
+                            BMI = weight (kg) ÷ height (m)²
+                        </p>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <h6 class="text-primary">BMI Categories</h6>
+                        <div class="small">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span class="badge bg-warning">Underweight</span>
+                                <span class="text-muted">BMI < 18.5</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-1">
+                                <span class="badge bg-success">Normal Weight</span>
+                                <span class="text-muted">18.5 - 24.9</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-1">
+                                <span class="badge bg-warning">Overweight</span>
+                                <span class="text-muted">25.0 - 29.9</span>
+                            </div>
+                            <div class="d-flex justify-content-between">
+                                <span class="badge bg-danger">Obesity</span>
+                                <span class="text-muted">≥ 30.0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <hr class="my-3">
+                
+                <div class="small text-muted">
+                    <p class="mb-1">
+                        <strong>Sources:</strong> World Health Organization (WHO) BMI standards and 
+                        standard metric-imperial conversion factors.
+                    </p>
+                    <p class="mb-0">
+                        <strong>Note:</strong> BMI is a screening tool and does not diagnose body fatness 
+                        or health. Consult healthcare professionals for medical advice.
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Action Buttons -->
+        <div class="d-grid gap-2 d-md-flex justify-content-md-center">
+            <a href="{% url 'bmi_calculator:calculate_bmi' %}" class="btn btn-primary btn-lg">
+                <i class="bi bi-calculator me-2"></i>Calculate Another BMI
+            </a>
+            <a href="{% url 'home' %}" class="btn btn-outline-secondary btn-lg">
+                <i class="bi bi-house me-2"></i>Back to Home
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
